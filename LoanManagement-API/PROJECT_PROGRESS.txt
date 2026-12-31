@@ -1,0 +1,297 @@
+LOAN MANAGEMENT API - PROJECT PROGRESS
+Last updated: 31 December 2026
+
+1. PROJECT OVERVIEW
+-------------------
+LoanManagement-API is a Spring Boot REST API for a loan management system.
+It is intended to support users applying for loans, loan eligibility calculations,
+application status management, uploaded documents, notifications, and administrator
+operations. The project is still at the foundation stage; the database and shared
+application infrastructure are prepared, but the main feature endpoints and domain
+layers have not yet been added.
+
+2. TECHNOLOGY STACK
+-------------------
+- Java 17
+- Spring Boot 3.5.6
+- Maven
+- Spring Web
+- Spring Data JPA
+- Spring Security
+- Bean Validation
+- PostgreSQL JDBC driver
+- JJWT 0.12.6
+- Lombok
+- JUnit 5 and Spring Boot Test
+
+The Maven project name and version are:
+- Group ID: com.loanapp
+- Artifact ID: loan-management
+- Version: 1.0.0
+
+3. CURRENT PROJECT STRUCTURE
+----------------------------
+LoanManagement-API/
+  src/main/java/
+    com/example/LoanManagement_API/
+      LoanManagementApiApplication.java
+      config/
+      exception/
+      response/
+      util/
+  src/main/resources/
+    application.yaml
+    application-dev.yaml
+  src/test/java/
+    com/example/LoanManagement_API/
+      LoanManagementApiApplicationTests.java
+  database/
+    schema.sql
+    seed.sql
+  pom.xml
+  mvnw
+  mvnw.cmd
+
+The target/ directory contains Maven build output and should not be edited manually.
+
+4. APPLICATION ENTRY POINT
+--------------------------
+LoanManagementApiApplication.java is the Spring Boot entry class. It uses
+@SpringBootApplication and starts the application with SpringApplication.run().
+The package name is com.example.LoanManagement_API.
+
+5. DEPENDENCY CONFIGURATION
+---------------------------
+pom.xml declares and configures the dependencies required for the planned API:
+- spring-boot-starter-web for REST controllers and JSON HTTP handling
+- spring-boot-starter-data-jpa for database entities and repositories
+- spring-boot-starter-security for authentication and authorization
+- spring-boot-starter-validation for request DTO validation
+- PostgreSQL as the runtime database driver
+- Lombok for generated boilerplate code
+- JJWT API, implementation, and Jackson support for JWT authentication
+- spring-boot-starter-test for unit and application tests
+- Maven compiler support for Java 17 and Lombok annotation processing
+
+6. SERVER AND DATABASE CONFIGURATION
+------------------------------------
+The default application configuration is in application.yaml.
+
+Server:
+- Runs on port 8080
+- The default Spring profile is dev
+
+PostgreSQL:
+- Default URL: jdbc:postgresql://localhost:5432/loan_db
+- Default username: postgres
+- Default password: root in application.yaml
+- JPA ddl-auto is none, so Hibernate does not create or alter database tables
+- Open EntityManager in View is disabled
+
+The database configuration can be overridden through environment variables:
+- DB_URL
+- DB_USERNAME
+- DB_PASSWORD
+
+The API uses the dev profile password postgres when application-dev.yaml supplies
+it, unless DB_PASSWORD is explicitly set. The dev profile also provides default
+values for JWT and administrator settings.
+
+7. JWT AND ADMIN CONFIGURATION
+------------------------------
+JWT settings are under app.jwt:
+- JWT_SECRET supplies the signing secret
+- app.jwt.expiration-minutes is 120 minutes
+- The dev profile provides a development-only fallback secret
+
+The administrator account settings are under app.admin:
+- ADMIN_EMAIL
+- ADMIN_PASSWORD
+- Dev fallback email: admin@loanapp.local
+- Dev fallback password: Admin@12345
+
+The fallback credentials and development JWT secret must not be used in production.
+Production deployments should provide secure environment variables.
+
+8. FILE UPLOAD AND CORS CONFIGURATION
+-------------------------------------
+Upload settings:
+- Upload directory default: uploads
+- UPLOAD_DIR can override the upload directory
+- Maximum individual file size: 5 MB
+- Maximum total multipart request size: 6 MB
+
+CorsConfig.java configures CORS for /api/** endpoints:
+- Allowed origins default to http://localhost:3000 and http://localhost:5173
+- CORS_ORIGINS can override the origin list
+- Allowed methods: GET, POST, PUT, PATCH, DELETE, and OPTIONS
+- Allowed headers: Authorization and Content-Type
+- Exposed header: Content-Disposition
+
+9. DATABASE SCHEMA
+------------------
+database/schema.sql contains the PostgreSQL table definitions. It currently defines:
+
+users
+- Stores full name, email, password, phone, address, role, and creation timestamp
+- Email is unique
+- Uses an identity primary key
+
+loan_types
+- Stores loan code, name, description, amount range, tenure range, interest rate,
+  age range, minimum income, maximum FOIR, minimum credit score, and active status
+- Loan type codes are unique
+
+loan_applications
+- Stores application code, applicant, loan type, amount, tenure, purpose, status,
+  administrator remarks, timestamps, and optimistic-locking version
+- Application code is unique
+- References users and loan_types
+
+applicant_financial_details
+- Stores age, employment type, employer, monthly income, existing EMI, and credit
+  score for an application
+- One financial-details record belongs to each loan application
+
+eligibility_results
+- Stores eligibility outcome, EMI, FOIR percentage, maximum eligible amount,
+  reasons, and check time
+- References a user and optionally a loan application
+
+status_history
+- Stores application status transitions
+- Records the previous status, new status, administrator who changed it,
+  remarks, and timestamp
+
+uploaded_documents
+- Stores application documents, original and stored names, content type, size,
+  verification status, rejection reason, and upload time
+
+notifications
+- Stores unread/read notifications for users
+- Contains a title, message, read status, and creation timestamp
+
+All foreign-key relationships are currently enforced through the SQL schema script.
+JPA entities for these tables still need to be created.
+
+10. INITIAL SEED DATA
+---------------------
+database/seed.sql inserts four sample loan types:
+- PERSONAL: Personal Loan
+- HOME: Home Loan
+- EDUCATION: Education Loan
+- VEHICLE: Vehicle Loan
+
+The seed values include minimum and maximum amounts, tenure ranges, interest rates,
+age limits, income requirements, FOIR limits, credit-score requirements, and active
+status. These are explicitly sample rules and may need to be adjusted for real
+business requirements.
+
+11. SHARED RESPONSE AND ERROR HANDLING
+--------------------------------------
+ApiResponse.java provides a consistent generic API response record:
+- success: whether the operation succeeded
+- message: a short response message
+- data: optional response payload
+
+It provides success and error factory methods.
+
+GlobalExceptionHandler.java is a @RestControllerAdvice that translates exceptions into
+HTTP responses using ApiResponse:
+- ResourceNotFoundException: 404 Not Found
+- BusinessRuleException: 400 Bad Request
+- InvalidStatusTransitionException: 409 Conflict
+- Bean validation failures: 400 Bad Request
+- Invalid JSON or type mismatch: 400 Bad Request
+- AuthenticationException: 401 Unauthorized
+- Files over 5 MB: 413 Payload Too Large
+- Database integrity and optimistic-lock conflicts: 409 Conflict
+
+The custom exception classes are:
+- ResourceNotFoundException
+- BusinessRuleException
+- InvalidStatusTransitionException
+
+12. APPLICATION CODE GENERATOR
+------------------------------
+ApplicationCodeGenerator.java is a Spring component that generates unique-looking
+loan application codes in this format:
+
+LN-YYYYMMDD-XXXXXXXX
+
+Example:
+LN-20260115-9F3A1C2B
+
+The date is generated from LocalDate and the random portion uses the first eight
+characters of a UUID.
+
+13. TESTING STATUS
+------------------
+LoanManagementApiApplicationTests.java contains a Spring context-load test:
+- @SpringBootTest
+- Verifies that the Spring application context can start
+- It currently does not test domain behavior or API endpoints
+
+At this point, no controller, entity, repository, service, authentication, validation
+DTO, or feature-specific test suite has been implemented.
+
+14. WORK COMPLETED SO FAR
+-------------------------
+Completed foundation work includes:
+- Created the Spring Boot Maven project
+- Configured Java 17 and Spring Boot 3.5.6
+- Added web, JPA, security, validation, PostgreSQL, Lombok, JWT, and test dependencies
+- Added application entry point
+- Added default and development configuration profiles
+- Added environment-variable support for database, JWT, administrator, uploads,
+  and CORS settings
+- Added CORS configuration for the frontend
+- Added upload-size limits
+- Created PostgreSQL SQL for all planned core tables
+- Added four sample loan types
+- Added shared success/error response structure
+- Added centralized REST exception handling
+- Added custom exception types
+- Added application-code generation utility
+- Added a basic Spring context test
+
+15. NOT IMPLEMENTED YET
+-----------------------
+The following main areas still need implementation:
+- JPA entity classes
+- DTO request and response classes
+- Repositories
+- Service and business-rule layers
+- REST controllers and API endpoint mappings
+- Password encoding and JWT authentication
+- Login and registration endpoints
+- Role-based authorization
+- Applicant loan application workflow
+- Eligibility calculation
+- EMI calculation
+- Loan status transitions
+- Document upload storage and verification
+- Notification creation and retrieval
+- Administrator dashboard and management operations
+- Database migrations or schema initialization strategy
+- Comprehensive unit and integration tests
+- API documentation
+
+16. HOW TO RUN
+--------------
+From the LoanManagement-API directory:
+
+Windows:
+  mvnw.cmd spring-boot:run
+
+Cross-platform or with an installed Maven wrapper:
+  ./mvnw spring-boot:run
+
+Before starting, ensure PostgreSQL is available and the loan_db database exists.
+Supply database and secret values if they differ from the defaults.
+
+Build the project:
+  mvnw.cmd clean package
+
+Run tests:
+  mvnw.cmd test

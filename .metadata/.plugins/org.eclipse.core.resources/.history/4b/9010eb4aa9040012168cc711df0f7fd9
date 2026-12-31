@@ -1,0 +1,5 @@
+package com.example.LoanManagement_API.config;
+
+public class CorsConfig {
+
+}

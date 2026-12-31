@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="jakarta.persistence.EnumType"/>
+    <fullyQualifiedTypeName name="com.example.user.dto.UpdateProfileRequest"/>
+    <fullyQualifiedTypeName name="com.example.common.security.CustomUserDetailsService"/>
+    <fullyQualifiedTypeName name="com.example.user.User"/>
+    <fullyQualifiedTypeName name="com.example.user.UserRepository"/>
+    <fullyQualifiedTypeName name="org.springframework.security.core.userdetails.User"/>
+    <fullyQualifiedTypeName name="com.example.common.security.JwtService"/>
+    <fullyQualifiedTypeName name="javax.crypto.SecretKey"/>
+    <fullyQualifiedTypeName name="io.jsonwebtoken.Claims"/>
+</qualifiedTypeNameHistroy>

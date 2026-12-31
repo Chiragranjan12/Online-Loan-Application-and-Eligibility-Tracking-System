@@ -1,0 +1,5 @@
+package com.example.LoanManagement_API.response;
+
+public class ApiResponse {
+
+}

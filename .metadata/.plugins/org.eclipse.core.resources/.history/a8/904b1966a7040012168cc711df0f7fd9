@@ -1,0 +1,5 @@
+package com.example.LoanManagement_API.exception;
+
+public class InvalidStatusTransitionException {
+
+}

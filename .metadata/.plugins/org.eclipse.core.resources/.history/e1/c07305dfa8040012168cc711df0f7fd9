@@ -1,0 +1,5 @@
+package com.example.LoanManagement_API.util;
+
+public class ApplicationCodeGenerator {
+
+}
