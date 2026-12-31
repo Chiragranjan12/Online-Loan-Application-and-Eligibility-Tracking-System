@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <qualifiedTypeNameHistroy>
-    <fullyQualifiedTypeName name="jakarta.persistence.EnumType"/>
     <fullyQualifiedTypeName name="com.example.user.dto.UpdateProfileRequest"/>
     <fullyQualifiedTypeName name="com.example.common.security.CustomUserDetailsService"/>
     <fullyQualifiedTypeName name="com.example.user.User"/>
@@ -9,4 +8,9 @@
     <fullyQualifiedTypeName name="com.example.common.security.JwtService"/>
     <fullyQualifiedTypeName name="javax.crypto.SecretKey"/>
     <fullyQualifiedTypeName name="io.jsonwebtoken.Claims"/>
+    <fullyQualifiedTypeName name="java.time.LocalDateTime"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.GenerationType"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.EnumType"/>
+    <fullyQualifiedTypeName name="com.example.LoanManagement_API.exception.ResourceNotFoundException"/>
+    <fullyQualifiedTypeName name="org.apache.catalina.User"/>
 </qualifiedTypeNameHistroy>

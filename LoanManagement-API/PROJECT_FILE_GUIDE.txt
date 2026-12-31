@@ -1,0 +1,253 @@
+USER PACKAGE GUIDE
+Profile feature - 1 January 2027
+
+SCOPE
+-----
+This guide covers only the user-related Java files currently in:
+
+src/main/java/com/example/LoanManagement_API/user/
+src/main/java/com/example/LoanManagement_API/user/dto/
+
+It explains why each file exists, how the pieces connect, and how profile data
+travels between a browser/client and the backend. It does not document other
+project files.
+
+USER FEATURE STRUCTURE
+----------------------
+
+user/
+  User.java                 User POJO/JPA entity - the persisted user record
+  Role.java                 Allowed role values for a user
+  UserRepository.java       Database lookup interface for User
+  UserService.java          Profile operations and business logic
+  UserController.java       HTTP endpoints used by the client
+  dto/
+    UpdateProfileRequest.java  Shape and validation rules for profile edits
+    UserResponse.java          Safe shape returned to the client
+
+This structure separates responsibilities:
+
+  Browser/client
+      <-> Controller (HTTP and JSON)
+      <-> Service (application logic and transaction)
+      <-> Repository (database access)
+      <-> User entity (data mapped to the users table)
+
+  Request DTO -> validation -> service -> entity/database
+  Entity -> response DTO -> JSON response -> browser/client
+
+FILE EXPLANATIONS
+-----------------
+
+User.java - the User POJO and database entity
+---------------------------------------------
+This class represents one user account in Java. It is also a JPA entity, so
+Spring Data JPA can map it to the database table named "users".
+
+Fields:
+- id: database-generated primary key.
+- fullName: user's display name; required, max 100 characters at the entity
+  column level.
+- email: user's email; required and unique.
+- password: stored account password field. Profile responses do not include it.
+- phone and address: optional profile contact information.
+- role: user's Role value, stored as text in the database.
+- createdAt: account creation time; initialized when a User object is created
+  and not updatable after persistence.
+
+@Entity and @Table tell JPA this is a persisted record and identify its table.
+@Id and @GeneratedValue identify how the primary key is assigned. @Column
+defines database constraints. @Enumerated(EnumType.STRING) stores a role name
+such as APPLICANT instead of an ordinal number. Lombok's @Getter and @Setter
+generate accessors so other classes can read and update fields without manually
+writing those methods.
+
+Why it is needed: the service and repository need a typed Java representation
+of a user row. The entity is the object JPA loads and tracks for database
+updates. It is not sent directly as the profile API response because it
+contains fields such as password that should not be serialized to the client.
+
+Role.java - user role values
+----------------------------
+This enum defines the role values currently allowed by the application:
+APPLICANT and ADMIN. User.java uses it for the role field.
+
+Why it is needed: using an enum keeps the role value constrained to known
+choices rather than accepting arbitrary strings. The current profile code
+returns a role but does not implement role-based endpoint behavior.
+
+UserRepository.java - database access
+-------------------------------------
+This interface extends JpaRepository<User, Long>. Spring Data JPA supplies
+common persistence operations for User records, and the Long type identifies
+the type of the User primary key.
+
+findByEmail(email) is a derived query method. Spring Data builds a database
+lookup from the method name and returns Optional<User>, because there may or
+may not be a row for that email. UserService uses this method.
+
+Why it is needed: database query details stay out of the controller and
+service. The service asks the repository for a user without writing SQL for
+this lookup.
+
+Current note: the interface also declares existByEmail and countByole. Those
+names appear misspelled for Spring Data query derivation (likely intended to
+be existsByEmail and countByRole), and they are not used by the profile
+service. They should be checked before being called.
+
+UserService.java - profile logic
+--------------------------------
+This class sits between the controller and repository. @Service makes it a
+Spring-managed service; @RequiredArgsConstructor creates a constructor for the
+final UserRepository field; @Transactional runs its public operations in a
+database transaction.
+
+getByEmail(email):
+1. Calls UserRepository.findByEmail(email).
+2. Returns the User if found.
+3. If not found, throws ResourceNotFoundException rather than returning an
+   invalid or empty profile.
+
+getProfile(email):
+1. Gets the User through getByEmail.
+2. Converts it to UserResponse using UserResponse.from(user).
+
+updateProfile(email, request):
+1. Loads the existing User by email.
+2. Trims whitespace around request.fullName().
+3. Copies phone and address from the validated request.
+4. Converts the updated entity to UserResponse.
+5. At transaction commit, JPA dirty checking detects the changed fields and
+   writes the update to the database.
+
+Why it is needed: the service owns the application-level steps and keeps them
+out of HTTP handling. It also gives both read and update operations the same
+user lookup behavior.
+
+UserController.java - HTTP/API entry point
+------------------------------------------
+@RestController marks this class as an HTTP controller whose return values are
+serialized as JSON. @RequestMapping("/api/user") sets the shared URL prefix.
+Constructor injection supplies UserService.
+
+Endpoints:
+- GET /api/user/me: return the profile for the current authenticated identity.
+- PUT /api/user/me: validate and update the current user's profile.
+
+Both methods read Authentication.getName() and pass that name to the service.
+This code treats the authentication name as the user's email. The controller
+does not accept an email in the request body to choose which profile to edit;
+the intended account is selected from the current security identity.
+
+Why it is needed: the browser needs a stable HTTP endpoint. The controller
+translates HTTP inputs into Java method calls and wraps service results for
+the API response. It should not contain database query or profile-update
+business logic.
+
+UpdateProfileRequest.java - incoming profile data
+-------------------------------------------------
+This Java record defines the JSON body accepted by PUT /api/user/me:
+- fullName: required/nonblank, with a maximum length of 100 characters.
+- phone: checked against a regex intended to permit 10-15 digits.
+- address: maximum length of 255 characters.
+
+The controller's @Valid annotation tells Spring to apply these Jakarta
+Validation rules after JSON is converted into the record and before calling
+the service. Invalid input is rejected rather than being passed to the update
+logic.
+
+Current note: the phone regex in the source contains a space in its quantifier
+("\\d{10, 15}"). Verify or correct it before relying on phone validation; the
+intended numeric range is normally written without that space.
+
+Why it is needed: the request DTO documents and limits client input. It also
+prevents the API from binding arbitrary JSON directly onto the persisted User
+entity.
+
+UserResponse.java - outgoing profile data
+-----------------------------------------
+This record defines the profile fields sent back to the client: id, fullName,
+email, phone, address, and role. Its from(User) method copies those values
+from the entity.
+
+Why it is needed: it makes the public response shape explicit and avoids
+returning the whole entity, especially its password field. If the entity later
+gets additional internal fields, they do not automatically become API output.
+
+HOW THE FILES WORK TOGETHER
+---------------------------
+
+GET profile flow
+----------------
+1. The browser sends GET /api/user/me.
+2. Spring MVC dispatches the request to UserController.me().
+3. Spring Security is expected to provide the Authentication argument.
+   The controller reads auth.getName(), interpreted here as the user's email.
+4. UserController calls UserService.getProfile(email).
+5. UserService calls getByEmail(email), which uses
+   UserRepository.findByEmail(email).
+6. Spring Data JPA queries the users table and creates a User entity from the
+   database row.
+7. If no row matches, UserService throws ResourceNotFoundException. Otherwise
+   UserResponse.from(user) selects only profile fields.
+8. The controller wraps the response DTO in the API response envelope and
+   Spring serializes it as JSON for the browser.
+
+Update profile flow
+-------------------
+1. The browser sends PUT /api/user/me with JSON similar to:
+   {"fullName":"A User","phone":"1234567890","address":"Example"}
+2. Spring MVC converts the JSON into UpdateProfileRequest.
+3. @Valid checks the request fields. If validation fails, the service is not
+   called and the request is rejected.
+4. UserController obtains the current identity from Authentication and calls
+   UserService.updateProfile(email, request).
+5. UserService loads that user's User entity through UserRepository.
+6. The service copies the editable fields to the entity. It trims fullName
+   and does not change email, password, role, or id.
+7. The service transaction commits. JPA writes the changed entity fields to
+   the users table.
+8. The service maps the saved profile values to UserResponse. The controller
+   wraps the DTO and Spring returns JSON to the browser.
+
+In short:
+
+  Request JSON
+    -> UpdateProfileRequest
+    -> validation
+    -> UserController
+    -> UserService
+    -> UserRepository
+    -> User entity / users table
+    -> UserResponse
+    -> JSON response to browser
+
+WHAT COMES BACK TO THE BACKEND
+------------------------------
+The browser does not call UserService or UserRepository directly. It sends an
+HTTP request to the controller URL. The backend receives the request, checks
+the current identity and input, updates or reads data, then sends an HTTP
+response. For a later request, the browser sends another HTTP request; it does
+not continue an in-memory Java call from the earlier response.
+
+The authentication identity is separate from the profile JSON. The client
+must make the request in a way that the configured Spring Security mechanism
+recognizes the user. UserController expects an Authentication object whose
+name is the email. These user files do not implement login, token issuance,
+or the security mechanism that populates that object.
+
+WHY THIS LAYERING IS USEFUL
+---------------------------
+- Controller: owns URLs, HTTP methods, request binding, and response delivery.
+- Request DTO: owns the shape and validation of client-provided profile data.
+- Service: owns profile use cases, lookup/error behavior, and transaction
+  boundary.
+- Repository: owns access to persisted User records.
+- Entity/POJO: represents the database-backed user inside Java.
+- Response DTO: owns the safe, intentional profile data sent back to the
+  client.
+- Role enum: constrains the role value used by User.
+
+The separation makes each part easier to understand and change. For example,
+the response can be changed without exposing entity internals, and persistence
+can be changed without putting database code in the controller.

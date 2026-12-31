@@ -1,0 +1,14 @@
+package com.example.LoanManagement_API.user.UesrRepository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.LoanManagement_API.user.User.User;
+import com.example.LoanManagement_API.user.dto.Role;
+
+public interface UserRepository extends JpaRepository<User, Long>{
+	Optional<User> findByEmail(String email);
+	boolean existByEmail(String email);
+	long countByole(Role role);
+}

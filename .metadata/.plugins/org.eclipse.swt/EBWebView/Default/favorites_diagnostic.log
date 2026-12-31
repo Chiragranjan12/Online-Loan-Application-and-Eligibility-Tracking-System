@@ -107,3 +107,123 @@
 2026-12-30 22:34:24.651: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-30 22:34:24.651: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-12-31 00:10:46.787: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:14:09.052: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:14:09.052: [INFO] Profiles total count: 1
+2026-12-31 17:14:09.052: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-30T22:06:41.502Z
+2026-12-31 17:14:09.052: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:14:09.052: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-30T22:06:41.502Z
+2026-12-31 17:14:09.052: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:14:09.052: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:14:09.052: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:14:09.052: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:19:16.742: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:26:09.418: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:26:09.418: [INFO] Profiles total count: 1
+2026-12-31 17:26:09.418: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-30T22:06:41.502Z
+2026-12-31 17:26:09.418: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:26:09.418: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-30T22:06:41.502Z
+2026-12-31 17:26:09.418: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:26:09.418: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:26:09.418: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:26:09.418: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:26:13.479: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:31:47.865: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:31:47.865: [INFO] Profiles total count: 1
+2026-12-31 17:31:47.865: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:31:47.865: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:31:47.865: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:31:47.865: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:31:47.865: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:31:47.865: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:31:47.865: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:31:48.033: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:41:04.159: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:41:04.159: [INFO] Profiles total count: 1
+2026-12-31 17:41:04.159: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:41:04.159: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:41:04.159: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:41:04.159: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:41:04.159: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:41:04.159: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:41:04.159: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:41:15.886: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:43:08.369: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:43:08.369: [INFO] Profiles total count: 1
+2026-12-31 17:43:08.369: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:43:08.369: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:43:08.369: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:43:08.370: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:43:08.370: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:43:08.370: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:43:08.370: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:43:13.403: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:45:00.708: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:45:00.708: [INFO] Profiles total count: 1
+2026-12-31 17:45:00.708: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:45:00.708: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:45:00.708: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:45:00.708: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:45:00.708: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:45:00.708: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:45:00.708: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:45:04.141: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:45:20.055: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:45:20.055: [INFO] Profiles total count: 1
+2026-12-31 17:45:20.055: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:45:20.055: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:45:20.055: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:45:20.055: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:45:20.055: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:45:20.055: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:45:20.055: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:45:24.440: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:56:22.419: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:56:22.419: [INFO] Profiles total count: 1
+2026-12-31 17:56:22.419: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:56:22.419: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:56:22.419: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:56:22.419: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:56:22.419: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:56:22.419: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:56:22.419: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:56:26.808: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:56:36.255: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:56:36.255: [INFO] Profiles total count: 1
+2026-12-31 17:56:36.255: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:56:36.255: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:56:36.255: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:56:36.255: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:56:36.255: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:56:36.255: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:56:36.255: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:56:39.373: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:56:55.398: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:56:55.398: [INFO] Profiles total count: 1
+2026-12-31 17:56:55.398: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:56:55.398: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:56:55.398: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:56:55.398: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:56:55.398: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:56:55.398: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:56:55.398: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:56:59.988: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 17:57:54.723: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:57:54.723: [INFO] Profiles total count: 1
+2026-12-31 17:57:54.723: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:57:54.723: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 17:57:54.723: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T17:26:10.450Z
+2026-12-31 17:57:54.723: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 17:57:54.723: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 17:57:54.723: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 17:57:54.723: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 18:12:46.723: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 18:37:52.006: [INFO] CurrentProfilePath: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 18:37:52.006: [INFO] Profiles total count: 1
+2026-12-31 18:37:52.006: [INFO] Profile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T18:28:46.751Z
+2026-12-31 18:37:52.006: [INFO] LastUsedProfileDir: C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-31 18:37:52.006: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\mishr\OneDrive\Documents\LoanManagement\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-31T18:28:46.751Z
+2026-12-31 18:37:52.006: [INFO] OnDoneLoading sync enabled: 0
+2026-12-31 18:37:52.006: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-31 18:37:52.006: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-31 18:37:52.006: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-31 21:24:37.887: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

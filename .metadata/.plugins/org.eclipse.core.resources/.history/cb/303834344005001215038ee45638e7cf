@@ -1,0 +1,5 @@
+package com.example.LoanManagement_API.user.User;
+
+public class User {
+
+}
